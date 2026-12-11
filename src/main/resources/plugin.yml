@@ -1,0 +1,18 @@
+name: WorldBackup
+version: '${version}'
+main: com.worldbackup.WorldBackupPlugin
+api-version: '26.3'
+description: 일정 시간마다 모든 월드를 worldbackup 폴더에 ZIP으로 자동 백업하고 오래된 백업을 자동 삭제하는 플러그인
+author: WorldBackup
+
+commands:
+  worldbackup:
+    description: 월드 백업 관리 명령어
+    usage: /worldbackup <now|reload|status>
+    aliases: [wb, wbackup]
+    permission: worldbackup.admin
+
+permissions:
+  worldbackup.admin:
+    description: 월드 백업 수동 실행 및 설정 리로드 권한
+    default: op

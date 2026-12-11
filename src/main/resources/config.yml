@@ -1,0 +1,36 @@
+# ==========================================
+# WorldBackup 설정 파일
+# ==========================================
+
+# 서버 최상위 폴더 안에 생성될 백업 폴더 이름
+backup-folder: "worldbackup"
+
+# 자동 백업 주기 (분 단위, 예: 60 = 1시간마다, 180 = 3시간마다)
+interval-minutes: 60
+
+# 서버가 켜진 후 첫 자동 백업까지 대기 시간 (분 단위, 0이면 주기와 동일하게 적용)
+initial-delay-minutes: 60
+
+# 오래된 백업 보관 기간 (시간 단위)
+# 예: 24 = 1일 보관, 72 = 3일 보관, 168 = 7일 보관
+# 0 이하로 설정하면 시간 기준 자동 삭제를 끕니다.
+retention-hours: 72
+
+# (선택) 최대 백업 파일 개수 제한
+# 0 이하로 설정하면 개수 제한 없이 위의 보관 기간(retention-hours)만 적용합니다.
+max-backups: 0
+
+# ZIP 압축 레벨 (0 = 무압축/가장 빠름, 6 = 기본 균형, 9 = 최대 압축/느림)
+compression-level: 6
+
+# 백업 알림 출력 여부
+broadcast-to-players: true
+log-to-console: true
+
+# 출력 문구 (Paper MiniMessage 문법 지원)
+# 사용 가능한 변수: {file} = 파일명, {size} = 용량, {time} = 소요시간(초), {count} = 삭제된 백업 수
+messages:
+  start: "<yellow>[월드 백업]</yellow> <white>월드 전체 자동 백업을 시작합니다. 잠시 렉이 발생할 수 있습니다.</white>"
+  complete: "<green>[월드 백업]</green> <white>월드 백업이 완료되었습니다! <gray>({file} | {size} | {time}초)</gray></white>"
+  failed: "<red>[월드 백업]</red> <white>백업 중 오류가 발생했습니다. 서버 콘솔 로그를 확인해주세요.</white>"
+  deleted-old: "<gray>[월드 백업] 보관 기간이 지난 오래된 백업 {count}개를 자동 삭제했습니다.</gray>"
